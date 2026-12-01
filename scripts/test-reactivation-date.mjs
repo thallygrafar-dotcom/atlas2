@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-resume-'));
+for(const name of ['operations-model','operations-resume']) {
+ const input=fs.readFileSync(new URL(`../lib/${name}.ts`,import.meta.url),'utf8');
+ fs.writeFileSync(path.join(dir,`${name}.mjs`),ts.transpileModule(input,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText);
+}
+const {blankOperation,defaultPlan,allowedSlots,operationBI,demandFor}=await import(`file://${dir}/operations-model.mjs`);
+const {applyReactivationDates}=await import(`file://${dir}/operations-resume.mjs`);
+const state=blankOperation();
+state.plans.p={...defaultPlan('p'),posts:3,start:'2026-11-01',testDays:{'2026-11-23':3,'2026-11-24':3}};
+state.slots['p|2026-11-23|0']={ref:'r',status:0};
+state.slots['p|2026-11-24|0']={ref:'r',status:1};
+state.slots['p|2026-11-24|1']={ref:'r',status:0,extra:true};
+state.slots['p|2026-11-23|2']={ref:'r',status:2};
+const history=JSON.stringify(state.slots);
+applyReactivationDates(state,[{id:'p',reactivated_at:'2026-11-25T12:00:00.000Z'}]);
+assert.equal(state.plans.p.resumedOn,'2026-11-25');
+assert.deepEqual(['2026-11-23','2026-11-24','2026-11-25','2026-11-26'].map(day=>allowedSlots(state.plans.p,day)),[0,0,3,3]);
+const profiles=[{id:'p',active:true,name:'A',facebookProfile:'Owner',niche:'ED',offerName:'X'}];
+const bi=operationBI(state,profiles,'2026-11-23','2026-11-25');
+assert.equal(bi.days[0].posted,1);assert.equal(bi.days[0].todo,0);assert.equal(bi.days[1].ready,0);assert.equal(bi.days[1].todo,0);
+const demand=demandFor(state,profiles,['2026-11-23','2026-11-24']);
+assert.equal(demand.readyCount,0);assert.equal(demand.postedCount,1);assert.equal(demand.demand.r.missing,0);
+assert.equal(JSON.stringify(state.slots),history);
+applyReactivationDates(state,[{id:'p',reactivated_at:'2026-11-26T01:30:00.000Z'}]);assert.equal(state.plans.p.resumedOn,'2026-11-25');
+applyReactivationDates(state,[{id:'p',reactivated_at:'invalid'}]);assert.equal(state.plans.p.resumedOn,'2026-11-25');
+console.log('OK: retorno na quarta não cobra segunda/terça, testes e extras antigos não reabrem pendências, postados e histórico intactos, data de Brasília.');

@@ -1,0 +1,148 @@
+.ops-click-help {
+  margin: 0 !important;
+  padding: 0 24px 15px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.ops-grade .ops-stage-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  gap: 7px;
+  min-height: 34px;
+  padding: 2px 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+}
+.ops-grade .ops-stage-toggle:hover {
+  background: rgba(148, 163, 184, 0.07);
+  border: 0;
+}
+.ops-grade .ops-stage-toggle > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  font-size: 10px;
+  color: var(--muted);
+}
+.ops-stage-toggle b {
+  font-weight: 600;
+}
+.ops-grade .ops-stage-toggle em {
+  font-size: 10px;
+  font-style: normal;
+}
+.ops-grade .ops-stage-toggle small {
+  font-size: 9px;
+  color: var(--muted);
+  margin: 0;
+}
+.ops-grade .ops-ref-pick {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--foreground);
+  padding: 3px 0;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-height: 26px;
+}
+.ops-grade .ops-ref-pick:hover {
+  color: var(--primary);
+  background: transparent;
+  text-decoration: underline;
+  border: 0;
+}
+.ops-grade .ops-add-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 7px 6px;
+  border: 1px dashed color-mix(in srgb, var(--primary) 50%, var(--border));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.ops-grade .ops-add-video svg {
+  width: 13px;
+  height: 13px;
+}
+.ops-grade .ops-add-video:hover {
+  border-style: solid;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.ops-grade .ops-add-video:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.ops-danger-secondary {
+  width: 100%;
+  margin-top: 12px;
+  border-color: color-mix(in srgb, #ef5f71 55%, var(--border)) !important;
+  color: #ef8190 !important;
+  background: color-mix(in srgb, #ef5f71 7%, transparent) !important;
+}
+.ops-danger-secondary:hover {
+  background: color-mix(in srgb, #ef5f71 13%, transparent) !important;
+}
+.ops-grade .ops-no-video {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 3px 0;
+}
+.ops-grade .ops-cell.s4 {
+  opacity: 0.65;
+  background: transparent;
+  border-style: dashed;
+  min-height: 54px;
+}
+.ops-grade .s4 .ops-stage-toggle {
+  min-height: 38px;
+  padding: 4px;
+}
+.ops-empty-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+}
+.ops-filter-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .ops-click-help {
+    padding: 0 16px 14px;
+  }
+  .ops-grade .ops-stage-toggle {
+    min-height: 42px;
+  }
+}
