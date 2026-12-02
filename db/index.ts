@@ -422,6 +422,34 @@ function requiredEnvironment(name: string) {
 
 function database() {
   if (!globalForDatabase.clickAtlasDatabase) {
+const AIVEN_CA_PEM = `
+-----BEGIN CERTIFICATE-----
+MIIERDCCAqygAwIBAgIUULBusO/lZ7g6mzRM/K/+riEuwSwwDQYJKoZIhvcNAQEM
+BQAwOjE4MDYGA1UEAwwvNjFlZjE3YjktOGJmMS00OWVlLWIwMjMtMTI5NmU1NDkx
+OGY3IFByb2plY3QgQ0EwHhcNMjYxMjAxMTkwNTM5WhcNMzYxMTI4MTkwNTM5WjA6
+MTgwNgYDVQQDDC82MWVmMTdiOS04YmYxLTQ5ZWUtYjAyMy0xMjk2ZTU0OTE4Zjcg
+UHJvamVjdCBDQTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBALAsqcGy
+m4kPSnHmR5XfqIGQF5X+laF09851Qq6HCxNQ6EhpEjDaRfrzjl0/LnfHTgVnCwp7
+YcGOl7EEReyffFK+WM9WwMlJCqtMbuPwHj0kqz50UOs1cON4A1OuvBsipJBH3r2s
+w591EA/4R8N+oRbmEFsZoBW2rnRqMzjGjxdLjUA0bsCN86PekOgbXgxQIcrq8Mhl
+obnG+SHjng8TotzfVNgQCG+F/JN8vkZosyBAXfxz8GtqJV07kB9NhcJOfj2numjS
+DZofL3xXo5JYjFxZl43CZbk2F39uFqGRxooDil0CkfLcz+AC8dZ9gQ6U8TauMKDJ
+KDBADhQkuV8k+0WxiUOpiCzXgTDPBAUctnlsCDhsX0392Na/jr1uA9LnA/QYYmII
+NeVrSKvcIBWYKqTEagIWHoFDc4/pd1iHpDFlJ9yLR+xz20Anq2I7vmDaoxqBctRf
+QKQ2QWiJM/4ZiN2W8lBJ3TJl4TGH/CmgCvcQFkCmHluBBMlekt5vGIlK+wIDAQAB
+o0IwQDAdBgNVHQ4EFgQU4grTk1AgsZVmi9EFDSZYx9RuciMwEgYDVR0TAQH/BAgw
+BgEB/wIBADALBgNVHQ8EBAMCAQYwDQYJKoZIhvcNAQEMBQADggGBAAxtlDVtALeY
+0bPXmByxiOuTA+CPdhbfmC3F64LUXBb7pF+zg6JmEiF8X0z9z0FcTf7rC1DhZp84
+db4lR+KeQE3WTDuQfzuhd12Y/zzmmZ/worppXMzM/ePS91ngqYg+GWt+xOpS4PPX
+n/jKDA1IWYd0Fcawq8+bAi37kkHdQrCyszSoccf4alydjtQ5p8PGx9E294DjTfbd
+2DAMo/9anp218/EWY1SICA3BCcofTK4cJIgpYIHiprIoFUylIZQSQYUNzceS6yqq
+lw+qK+6iiVQFqESjOQHaf9v9rotlOf9mMexXHeIWdDozSvqbF2J18JY6C6HxsdYk
+jT/C00KxQmoXd6bbi5nX7M//bqIYgXZbzbvysOeXiCHqq8I5ZqTjEGOCs3sbBzvh
+eLT4k+Sm6to4V9gLm8TXt33TboOZdcpqzxo9NFoVBIQGg/GeOWPqI1iPtrB/Mro6
+6c9U4QrMK9HPejQuxxdySFWASSs0x/o/3zytOA0jFOqRHc9jj4SAUw==
+-----END CERTIFICATE-----
+`;
+
     globalForDatabase.clickAtlasDatabase = createPool({
       host: requiredEnvironment('DB_HOST'),
       port: Number(process.env.DB_PORT || 3306),
@@ -433,7 +461,7 @@ function database() {
       connectionLimit: 8,
       queueLimit: 0,
       enableKeepAlive: true,
-      ssl: process.env.DB_SSL === 'true' ? {} : undefined,
+      ssl: process.env.DB_SSL === 'true' ? { ca: AIVEN_CA_PEM } : undefined,
     });
   }
   return globalForDatabase.clickAtlasDatabase;
