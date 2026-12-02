@@ -104,6 +104,8 @@ export type Slot = {
   status: 0 | 1 | 2 | 3 | 4;
   extra?: boolean;
   window?: string;
+  views?: number;
+  comments?: number;
   testId?: string;
 };
 export function nextSlotStatus(
@@ -381,7 +383,7 @@ export function defaultPlan(id: string): PagePlan {
     dm: '',
     dmReady: false,
     rampDays: 0,
-    windows: ['08:00–10:00'],
+    windows: ['08:00–10:00', '15:00–17:00', '21:00–23:00'],
   };
 }
 export type BackupPage = {

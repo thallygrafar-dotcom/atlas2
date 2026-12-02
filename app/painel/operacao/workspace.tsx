@@ -1485,6 +1485,11 @@ export function OperationsWorkspace({
                                                       {s?.window || plan.windows[i]}
                                                     </small>
                                                   )}
+                                                  {s?.views != null && (
+                                                    <small className="ops-slot-views">
+                                                      {s.views.toLocaleString('pt-BR')} views
+                                                    </small>
+                                                  )}
                                                 </>
                                               )}
                                             </button>
